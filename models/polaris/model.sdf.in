@@ -1,0 +1,125 @@
+<sdf version='1.12'>
+  <model name='polarisURDF'>
+    <link name='base_link'>
+      <inertial>
+        <pose>-0.34692178219991587 -0.33 0.53743724029482076 0 0 0</pose>
+        <mass>276.94037376924251</mass>
+        <inertia>
+          <ixx>110.4701814265364</ixx>
+          <ixy>3.013418441622413</ixy>
+          <ixz>2.7000007213944102</ixz>
+          <iyy>157.08676497872591</iyy>
+          <iyz>37.685776992440097</iyz>
+          <izz>105.163040745732</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polaris/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_link_fixed_joint_lump__rudder_link_collision_1'>
+        <pose>0.88095000000000001 -0.0064251999999999998 0.74014000000000002 -3.1074999999999999 -0.59323000000000037 -0.025961000000000015</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polaris/meshes/rudder_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_link_fixed_joint_lump__sail_link_collision_2'>
+        <pose>-0.16739000000000001 -0.93362000000000001 1.1870000000000001 1.5708 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polaris/meshes/sail_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='base_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polaris/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941176474 0.941176474 0.941176474 1</diffuse>
+          <ambient>0.941176474 0.941176474 0.941176474 1</ambient>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__rudder_link_visual_1'>
+        <pose>0.88095000000000001 -0.0064251999999999998 0.74014000000000002 -3.1074999999999999 -0.59323000000000037 -0.025961000000000015</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polaris/meshes/rudder_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941176474 0.941176474 0.941176474 1</diffuse>
+          <ambient>0.941176474 0.941176474 0.941176474 1</ambient>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__sail_link_visual_2'>
+        <pose>-0.16739000000000001 -0.93362000000000001 1.1870000000000001 1.5708 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polaris/meshes/sail_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941176474 0.941176474 0.941176474 1</diffuse>
+          <ambient>0.941176474 0.941176474 0.941176474 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <frame name='Rudder' attached_to='base_link'>
+      <pose>0.88095000000000001 -0.0064251999999999998 0.74014000000000002 -3.1074999999999999 -0.59323000000000048 -0.025961000000000029</pose>
+    </frame>
+    <frame name='rudder_link' attached_to='Rudder'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='Sail' attached_to='base_link'>
+      <pose>-0.16739000000000001 -0.93362000000000001 1.1870000000000001 1.5708 0 0</pose>
+    </frame>
+    <frame name='sail_link' attached_to='Sail'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+      <plugin filename="libSurface.so" name="maritime::Surface">
+      <link_name>base_link</link_name>
+      <hull_length>3.0</hull_length>
+      <hull_radius>0.34</hull_radius>
+      <fluid_level>0</fluid_level>
+      <points>
+        <point>-1.32 -0.73 0.285</point>
+        <point>-1.32  0.07 0.285</point>
+        <point>-0.35 -0.73 0.285</point>
+        <point>-0.35  0.07 0.285</point>
+        <point> 0.62 -0.73 0.285</point>
+        <point> 0.62  0.07 0.285</point>
+      </points>
+      <wavefield>
+        <topic>/gazebo/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name>
+      <xU>-51.3</xU>
+      <xAbsU>-72.4</xAbsU>
+      <yV>-300</yV>
+      <zW>-2000</zW>
+      <kP>-300</kP>
+      <mQ>-300</mQ>
+      <nR>-400</nR>
+    </plugin>
+
+</model>
+</sdf>

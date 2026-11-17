@@ -1,0 +1,8 @@
+# build output
+build/
+install/
+# generated per machine from model.sdf.in by spawn.sh / setup.sh
+models/*/model.sdf
+# backups
+*.bak
+*.orig
