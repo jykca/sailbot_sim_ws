@@ -6,7 +6,7 @@ UBC Sailbot Simulator Water World + Boat Model
 Run ubuntu
 
 ```bash
-git clone <this-repo-url> gazebo-boat-sim
+git clone https://github.com/jykca/sailbot_sim_ws.git gazebo-boat-sim
 cd gazebo-boat-sim
 bash setup.sh          # once; installs Gazebo and builds the plugins (several minutes)
 ```
