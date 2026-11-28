@@ -18,3 +18,5 @@ cd gazebo-boat-sim
 bash run.sh            # terminal 1: starts the water world
 bash spawn.sh          # terminal 2: drops the boat in
 ```
+
+This may take 2 minutes to load and also run at 1 fps because its unoptimzed rn
