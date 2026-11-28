@@ -11,7 +11,7 @@
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/env.sh"
 
-MODEL="${MODEL:-polaris}"
+MODEL="${MODEL:-polarisURDF}"
 IN="$HERE/models/$MODEL/model.sdf.in"
 OUT="$HERE/models/$MODEL/model.sdf"
 WORLD_FILE="$HERE/gazebo_maritime/worlds/my_water.sdf"
@@ -23,7 +23,7 @@ WORLD="$(grep -m1 -o -E "<world name=[\"'][^\"']+" "$WORLD_FILE" | sed -E "s/<wo
 
 if [ -n "${1:-}" ]; then
   Z="$1"
-elif [ "$MODEL" = "polaris" ]; then
+elif [ "$MODEL" = "polarisURDF" ]; then
   Z=-0.19
 else
   echo "Usage: MODEL=$MODEL $0 Z" >&2

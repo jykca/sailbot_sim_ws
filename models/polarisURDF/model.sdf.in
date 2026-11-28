@@ -1,0 +1,185 @@
+<sdf version='1.12'>
+  <model name='polarisURDF'>
+    <link name='Hull'>
+      <inertial>
+        <pose>1.6127 -0.0027290999999999999 -0.070149000000000003 0 0 0</pose>
+        <mass>258.56</mass>
+        <inertia>
+          <ixx>15.936</ixx>
+          <ixy>0.096539</ixy>
+          <ixz>0.50875999999999999</ixz>
+          <iyy>77.959000000000003</iyy>
+          <iyz>-0.0018117000000000001</iyz>
+          <izz>72.191000000000003</izz>
+        </inertia>
+      </inertial>
+      <collision name='Hull_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polarisURDF/meshes/Hull.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='Hull_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polarisURDF/meshes/Hull.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='rudder_joint' type='revolute'>
+      <pose relative_to='Hull'>0.45415 0 -0.37251000000000001 -3.1415853071795872 -0.36652000000000001 -3.1415853071795872</pose>
+      <parent>Hull</parent>
+      <child>Rudder</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-0.59999999999999998</lower>
+          <upper>0.59999999999999998</upper>
+          <effort>20</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Rudder'>
+      <pose relative_to='rudder_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.020177 -0.00026279999999999999 0.087953000000000003 0 0 0</pose>
+        <mass>0.42059000000000002</mass>
+        <inertia>
+          <ixx>0.010808999999999999</ixx>
+          <ixy>8.551e-06</ixy>
+          <ixz>-0.00010055</ixz>
+          <iyy>0.011461000000000001</iyy>
+          <iyz>1.3209999999999999e-06</iyz>
+          <izz>0.00071531999999999997</izz>
+        </inertia>
+      </inertial>
+      <collision name='Rudder_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polarisURDF/meshes/Rudder.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='Rudder_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polarisURDF/meshes/Rudder.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='sail_joint' type='revolute'>
+      <pose relative_to='Hull'>1.5640000000000001 0 0.39100000000000001 0 0 -3.1415853071795872</pose>
+      <parent>Hull</parent>
+      <child>Sail</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='Sail'>
+      <pose relative_to='sail_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.30464000000000002 0.0010711 1.5962000000000001 0 0 0</pose>
+        <mass>17.966000000000001</mass>
+        <inertia>
+          <ixx>1.1655</ixx>
+          <ixy>0.0011929</ixy>
+          <ixz>0.020464</ixz>
+          <iyy>1.5544</iyy>
+          <iyz>-2.2874000000000002e-05</iyz>
+          <izz>0.41070000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='Sail_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polarisURDF/meshes/Sail.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='Sail_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@REPO@/models/polarisURDF/meshes/Sail.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.941174984 0.941174984 0.941174984 1</diffuse>
+          <ambient>0.941174984 0.941174984 0.941174984 1</ambient>
+        </material>
+      </visual>
+    </link>
+
+    <plugin filename="libSurface.so" name="maritime::Surface">
+      <link_name>Hull</link_name>
+      <hull_length>3.0</hull_length>
+      <hull_radius>0.34</hull_radius>
+      <fluid_level>0</fluid_level>
+      <points>
+        <point>2.601  0.400 -0.190</point>
+        <point>2.601 -0.400 -0.190</point>
+        <point>1.631  0.400 -0.190</point>
+        <point>1.631 -0.400 -0.190</point>
+        <point>0.661  0.400 -0.190</point>
+        <point>0.661 -0.400 -0.190</point>
+      </points>
+      <wavefield>
+        <topic>/gazebo/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-hydrodynamics-system"
+      name="gz::sim::systems::Hydrodynamics">
+      <link_name>Hull</link_name>
+      <xU>-51.3</xU>
+      <xAbsU>-72.4</xAbsU>
+      <yV>-300</yV>
+      <zW>-2000</zW>
+      <kP>-300</kP>
+      <mQ>-300</mQ>
+      <nR>-400</nR>
+    </plugin>
+
+  </model>
+</sdf>
+

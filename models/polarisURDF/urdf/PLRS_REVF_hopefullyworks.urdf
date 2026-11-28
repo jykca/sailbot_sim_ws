@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="polarisURDF">
+  <link
+    name="Hull">
+    <inertial>
+      <origin
+        xyz="1.6127 -0.0027291 -0.070149"
+        rpy="0 0 0" />
+      <mass
+        value="258.56" />
+      <inertia
+        ixx="15.936"
+        ixy="0.096539"
+        ixz="0.50876"
+        iyy="77.959"
+        iyz="-0.0018117"
+        izz="72.191" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://polarisURDF/meshes/Hull.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://polarisURDF/meshes/Hull.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Sail">
+    <inertial>
+      <origin
+        xyz="-0.30464 0.0010711 1.5962"
+        rpy="0 0 0" />
+      <mass
+        value="17.966" />
+      <inertia
+        ixx="1.1655"
+        ixy="0.0011929"
+        ixz="0.020464"
+        iyy="1.5544"
+        iyz="-2.2874E-05"
+        izz="0.4107" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://polarisURDF/meshes/Sail.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://polarisURDF/meshes/Sail.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sail_joint"
+    type="continuous">
+    <origin
+      xyz="1.564 0 0.391"
+      rpy="0 0 3.1416" />
+    <parent
+      link="Hull" />
+    <child
+      link="Sail" />
+    <axis
+      xyz="0 0 1" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="Rudder">
+    <inertial>
+      <origin
+        xyz="0.020177 -0.0002628 0.087953"
+        rpy="0 0 0" />
+      <mass
+        value="0.42059" />
+      <inertia
+        ixx="0.010809"
+        ixy="8.551E-06"
+        ixz="-0.00010055"
+        iyy="0.011461"
+        iyz="1.321E-06"
+        izz="0.00071532" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://polarisURDF/meshes/Rudder.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://polarisURDF/meshes/Rudder.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rudder_joint"
+    type="revolute">
+    <origin
+      xyz="0.45415 0 -0.37251"
+      rpy="3.1416 -0.36652 3.1416" />
+    <parent
+      link="Hull" />
+    <child
+      link="Rudder" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.6"
+      upper="0.6"
+      effort="20"
+      velocity="1" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+</robot>
